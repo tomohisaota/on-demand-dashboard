@@ -1,7 +1,6 @@
 import dayjs from "dayjs"
 import utc from "dayjs/plugin/utc"
 import timezone from "dayjs/plugin/timezone"
-import {AWSError} from "aws-sdk"
 import {TOnDemandDashboardRule} from "./types";
 
 dayjs.extend(utc)
@@ -61,11 +60,11 @@ export function matchRule(
     }) || defaultRule
 }
 
-export function isErrorWithName(arg: any): arg is AWSError {
+export function isErrorWithName(arg: unknown): arg is { name: string } {
     return (
         arg !== null &&
         typeof arg === "object" &&
-        typeof arg.name === "string"
+        typeof (arg as { name?: unknown }).name === "string"
     )
 }
 
