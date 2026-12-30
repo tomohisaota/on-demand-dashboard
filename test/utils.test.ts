@@ -34,18 +34,13 @@ test('formatDate can handle JST', () => {
     )).toBe(local);
 })
 
-test('formatDate can handle PST', () => {
-    const timezone = 'America/Los_Angeles'
-    const offsetInMinutes = 60 * 8
-
-    const now = new Date()
-    const utc = dayjs(now).utc().toDate()
-    const local = dayjs(now).tz(timezone).format("YYYY-MM-DDTHH:mm:ss")
-    expect(formatDate({
-            d: utc,
-            offsetInMinutes,
-        }
-    )).toBe(local);
+test.each([
+    {zone: 'PST', date: '2026-01-15T12:00:00Z', offsetInMinutes: 60 * 8},
+    {zone: 'PDT', date: '2026-07-15T12:00:00Z', offsetInMinutes: 60 * 7},
+])('formatDate can handle $zone', ({date, offsetInMinutes}) => {
+    const utc = new Date(date)
+    const local = dayjs(utc).tz('America/Los_Angeles').format("YYYY-MM-DDTHH:mm:ss")
+    expect(formatDate({d: utc, offsetInMinutes})).toBe(local);
 })
 
 test('parseDashboardName', () => {
